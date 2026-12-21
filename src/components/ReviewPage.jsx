@@ -31,6 +31,7 @@ export default function ReviewPage() {
   return (
     <>
       <PageHero
+        className="page-hero--review"
         eyebrow="Review"
         title={REVIEW_PAGE.title}
         lead={REVIEW_PAGE.lead}

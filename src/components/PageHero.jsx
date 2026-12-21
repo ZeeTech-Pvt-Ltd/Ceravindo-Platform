@@ -14,9 +14,11 @@ import Reveal from './Reveal.jsx'
  * page background, which is what About uses to separate its hero from the
  * claim rows beneath it.
  */
-export default function PageHero({ eyebrow, title, lead, visual, tone }) {
+export default function PageHero({ eyebrow, title, lead, visual, tone, className = '' }) {
   return (
-    <section className={`page-hero${tone === 'surface' ? ' page-hero--surface' : ''}`}>
+    <section
+      className={`page-hero${tone === 'surface' ? ' page-hero--surface' : ''}${className ? ` ${className}` : ''}`}
+    >
       <div className={`wrap page-hero__inner${visual ? '' : ' page-hero__inner--solo'}`}>
         <div className="page-hero__copy">
           <Reveal>

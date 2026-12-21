@@ -3114,6 +3114,15 @@ p {
   margin-top: 0.8rem;
 }
 
+/* The review headline ("Ceravindo Review: What The Platform Does") wraps to
+   three lines on a 320px screen, so it steps down from the 38.4px base to
+   33px at that width only. */
+@media (max-width: 320px) {
+  .page-hero--review .page-hero__title {
+    font-size: 33px;
+  }
+}
+
 .page-hero__lead {
   margin-top: 1.05rem;
 }
