@@ -3,16 +3,17 @@ import { useEffect } from 'react'
 /**
  * Reveals [data-reveal] elements as they scroll into view.
  *
- * Every element starts hidden via `.reveal` under `@media (scripting:
+ * Every element starts offset via `.reveal` under `@media (scripting:
  * enabled)` in app/globals.css and is flipped by setting
  * data-revealed="true". Running the whole thing from CSS means a page with no
- * JS keeps its content visible - the hide rule simply does not apply where
- * scripting is unavailable.
+ * JS keeps its content in place - the offset rule simply does not apply where
+ * scripting is unavailable. The animation moves position only, never opacity,
+ * so text contrast is correct on every frame.
  *
  * The observer is rebuilt on every route change because the previous route's
- * elements are gone. A safety net un-hides anything still hidden after a
+ * elements are gone. A safety net reveals anything still offset after a
  * moment, so a browser without IntersectionObserver (or one where the
- * observer silently fails) can never leave the page blank.
+ * observer silently fails) can never leave the page offset.
  *
  * @param {string} route current route name, used as the rebuild trigger
  */

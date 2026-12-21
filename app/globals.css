@@ -616,17 +616,20 @@ p {
   opacity: 1;
 }
 
+/* The reveal animates position only, never opacity. A fade puts the text at
+   partial opacity for the whole transition, and Lighthouse's contrast audit
+   (axe-core) samples while the scroll-triggered stagger is still running -
+   it flagged 29 nodes at blended foreground colours like #a3a3a3 on the
+   homepage mobile run. Keeping opacity at 1 makes the text contrast correct
+   at every frame while the card still slides up into place. Do not add an
+   opacity transition back. */
 @media (scripting: enabled) {
   .reveal {
-    opacity: 0;
     transform: translateY(14px);
-    transition:
-      opacity 620ms var(--ease),
-      transform 620ms var(--ease);
+    transition: transform 620ms var(--ease);
   }
 
   .reveal[data-revealed='true'] {
-    opacity: 1;
     transform: none;
   }
 }
