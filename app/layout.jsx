@@ -1,8 +1,8 @@
 import localFont from 'next/font/local'
-import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/Header.jsx'
 import Footer from '@/components/Footer.jsx'
+import Analytics from '@/components/Analytics.jsx'
 import { LegalProvider } from '@/components/LegalModal.jsx'
 import RevealProvider from '@/components/RevealProvider.jsx'
 import ScrollHandler from '@/components/ScrollHandler.jsx'
@@ -67,21 +67,12 @@ export default function RootLayout({ children }) {
         <RevealProvider />
         <ScrollHandler />
 
-        {/* Analytics, fetched once the page is idle so it never competes with
-            the document for bandwidth. vercel.json's CSP allowlists both
-            Google hosts; without that entry this is blocked in production
-            while every local check still passes. */}
-        <Script
-          id="ga-lib"
-          src="https://www.googletagmanager.com/gtag/js?id=G-PCWRM3E62H"
-          strategy="lazyOnload"
-        />
-        <Script id="ga-init" strategy="lazyOnload">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-PCWRM3E62H');
-        `}</Script>
+        {/* GA4 loads on the visitor's first real interaction instead of on
+            page load, so gtag.js never competes with the document. See
+            Analytics.jsx for why. vercel.json's CSP allowlists both Google
+            hosts; without that entry this is blocked in production while
+            every local check still passes. */}
+        <Analytics />
       </body>
     </html>
   )

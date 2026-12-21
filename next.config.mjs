@@ -18,6 +18,15 @@ const nextConfig = {
   trailingSlash: false,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Inline the stylesheet into each prerendered page. The site has one ~50 KB
+  // (about 11 KB brotli) CSS file, and as an external <link> it is the only
+  // render-blocking request on the critical path - PageSpeed mobile measured
+  // it at 108 ms. Inlining removes that round trip; HTML grows by the
+  // compressed size of the CSS but paints without waiting for a second
+  // request. style-src already allows 'unsafe-inline' in vercel.json.
+  experimental: {
+    inlineCss: true,
+  },
 }
 
 export default nextConfig

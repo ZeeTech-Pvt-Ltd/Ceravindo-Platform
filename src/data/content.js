@@ -403,7 +403,7 @@ export const REVIEW_PAGE = {
     title: 'Judge It By What It Does',
     body: 'Create an account and read a market brief for yourself. No card details, no broker connection, no password.',
     label: 'Create Your Account',
-    href: '/#register',
+    href: 'https://vectorai360.com/',
   },
 }
 
