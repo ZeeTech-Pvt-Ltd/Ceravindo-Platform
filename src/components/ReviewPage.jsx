@@ -190,7 +190,7 @@ export default function ReviewPage() {
       <section className="section">
         <div className="wrap">
           <div className="review-split">
-            <div className="review-split__col">
+            <div className="review-split__col review-split__col--signup">
               <SectionHead eyebrow="Sign Up" title={REVIEW_PAGE.signup.title} />
 
               {REVIEW_PAGE.signup.body.map((paragraph) => (
@@ -217,7 +217,7 @@ export default function ReviewPage() {
               </p>
             </div>
 
-            <div className="review-split__col">
+            <div className="review-split__col review-split__col--questions">
               <SectionHead
                 eyebrow="Questions"
                 title={REVIEW_PAGE.faqTitle}

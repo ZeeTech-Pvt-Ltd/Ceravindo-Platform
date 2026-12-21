@@ -4135,21 +4135,18 @@ p {
 
 /* Sign Up and Review Questions share one section: details on the left,
    questions on the right from 940px up, stacked in that order below it.
-   Each column is its own paper card so the two halves read as a matched pair
-   instead of loose text sitting on the page background. */
+   The sign-up side is a deep olive panel (the same dark-surface treatment as
+   the Security band and closing CTA) so it anchors the section; the questions
+   sit plainly on the paper beside it - no second card, so a collapsed FAQ
+   never leaves a stretched empty box. */
 .review-split {
   display: grid;
-  gap: clamp(1.25rem, 2.5vw, 2rem);
-  align-items: stretch;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: start;
 }
 
 .review-split__col {
   min-width: 0;
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: clamp(1.35rem, 2.5vw, 2rem);
-  box-shadow: var(--shadow-sm);
 }
 
 .review-split__col > .section-head {
@@ -4162,19 +4159,66 @@ p {
   margin-top: 0;
 }
 
-/* The fields list already sits inside the column card, so it becomes a
-   recessed panel instead of a second white card stacked on a white card. */
-.review-split .review-fields {
-  background: var(--bg);
-  border: 1px solid var(--border);
+.review-split__col--signup {
+  background: var(--accent-deep);
+  color: var(--on-panel);
+  border-radius: var(--r-xl);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.review-split__col--signup .eyebrow {
+  color: var(--amber-bright);
+}
+
+.review-split__col--signup .eyebrow::before {
+  background: var(--amber-bright);
+}
+
+.review-split__col--signup .section-head h2 {
+  color: #fff;
+}
+
+.review-split__col--signup .review-prose {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.review-split__col--signup .review-prose a {
+  color: #fff;
+  text-decoration-color: var(--amber-bright);
+}
+
+.review-split__col--signup .review-prose a:hover {
+  color: var(--amber-bright);
+}
+
+.review-split__col--signup .review-fields {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-line);
   border-radius: var(--r-lg);
   padding: clamp(1.15rem, 2.2vw, 1.5rem);
   box-shadow: none;
 }
 
+.review-split__col--signup .review-fields__title {
+  color: #fff;
+}
+
+.review-split__col--signup .review-list li {
+  color: var(--on-panel);
+}
+
+.review-split__col--signup .review-list__mark {
+  color: var(--amber-bright);
+}
+
 @media (min-width: 940px) {
   .review-split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /* Matches the panel's top padding so both headings start on one line. */
+  .review-split__col--questions {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
   }
 }
 
