@@ -4134,15 +4134,42 @@ p {
 }
 
 /* Sign Up and Review Questions share one section: details on the left,
-   questions on the right from 940px up, stacked in that order below it. */
+   questions on the right from 940px up, stacked in that order below it.
+   Each column is its own paper card so the two halves read as a matched pair
+   instead of loose text sitting on the page background. */
 .review-split {
   display: grid;
-  gap: clamp(2.25rem, 4.5vw, 3.5rem);
-  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
+
+.review-split__col {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  box-shadow: var(--shadow-sm);
 }
 
 .review-split__col > .section-head {
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* The first paragraph follows the section head's own margin, so it does not
+   need its usual top offset. */
+.review-split__col > .section-head + .review-prose {
+  margin-top: 0;
+}
+
+/* The fields list already sits inside the column card, so it becomes a
+   recessed panel instead of a second white card stacked on a white card. */
+.review-split .review-fields {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.15rem, 2.2vw, 1.5rem);
+  box-shadow: none;
 }
 
 @media (min-width: 940px) {

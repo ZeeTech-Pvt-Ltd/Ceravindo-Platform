@@ -223,7 +223,7 @@ export default function ReviewPage() {
                 title={REVIEW_PAGE.faqTitle}
                 lead={REVIEW_PAGE.faqLead}
               />
-              <Faq items={REVIEW_PAGE.faq} heading={false} />
+              <Faq items={REVIEW_PAGE.faq} heading={false} defaultOpen={-1} />
             </div>
           </div>
         </div>

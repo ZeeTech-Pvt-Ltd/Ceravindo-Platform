@@ -17,8 +17,8 @@ import { ChevronDown } from './icons.jsx'
  * FAQ array, which is also what buildFaqPage() turns into JSON-LD - so the
  * structured answer and the visible answer cannot diverge.
  */
-export default function Faq({ limit, heading = true, items: customItems }) {
-  const [open, setOpen] = useState(0)
+export default function Faq({ limit, heading = true, items: customItems, defaultOpen = 0 }) {
+  const [open, setOpen] = useState(defaultOpen)
   const uid = useId()
   const items = customItems ?? (limit ? FAQ.slice(0, limit) : FAQ)
 
