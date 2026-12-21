@@ -4230,12 +4230,10 @@ p {
   color: var(--amber-bright);
 }
 
+/* The form fields sit directly on the panel as a plain point list - no
+   card frame around them. */
 .review-split__col--signup .review-fields {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--panel-line);
-  border-radius: var(--r-lg);
-  padding: clamp(1.15rem, 2.2vw, 1.5rem);
-  box-shadow: none;
+  margin-top: 1.4rem;
 }
 
 .review-split__col--signup .review-fields__title {
@@ -4248,6 +4246,10 @@ p {
 
 .review-split__col--signup .review-list__mark {
   color: var(--amber-bright);
+}
+
+.review-split__col--signup .review-fields + .review-prose {
+  margin-top: 1.4rem;
 }
 
 @media (min-width: 940px) {

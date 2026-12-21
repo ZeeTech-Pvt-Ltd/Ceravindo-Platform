@@ -199,7 +199,7 @@ export default function ReviewPage() {
                 </p>
               ))}
 
-              <div className="review-fields card">
+              <div className="review-fields">
                 <h3 className="review-fields__title">{REVIEW_PAGE.signup.fieldsTitle}</h3>
                 <ul className="review-list">
                   {REVIEW_PAGE.signup.fields.map((field) => (
