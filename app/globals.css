@@ -4133,6 +4133,24 @@ p {
   color: var(--ink);
 }
 
+/* Sign Up and Review Questions share one section: details on the left,
+   questions on the right from 940px up, stacked in that order below it. */
+.review-split {
+  display: grid;
+  gap: clamp(2.25rem, 4.5vw, 3.5rem);
+  align-items: start;
+}
+
+.review-split__col > .section-head {
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+@media (min-width: 940px) {
+  .review-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
 .review-fields {
   margin-top: 1.5rem;
 }

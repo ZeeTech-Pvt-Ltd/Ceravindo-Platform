@@ -184,43 +184,48 @@ export default function ReviewPage() {
         </div>
       </section>
 
+      {/* Sign Up and Review Questions share one section: the sign-up details
+          sit on the left and the questions on the right from 940px up, and
+          stack in that order on narrow screens. */}
       <section className="section">
-        <div className="wrap wrap--narrow">
-          <SectionHead eyebrow="Sign Up" title={REVIEW_PAGE.signup.title} />
+        <div className="wrap">
+          <div className="review-split">
+            <div className="review-split__col">
+              <SectionHead eyebrow="Sign Up" title={REVIEW_PAGE.signup.title} />
 
-          {REVIEW_PAGE.signup.body.map((paragraph) => (
-            <p className="review-prose" key={paragraph}>
-              {paragraph}
-            </p>
-          ))}
-
-          <div className="review-fields card">
-            <h3 className="review-fields__title">{REVIEW_PAGE.signup.fieldsTitle}</h3>
-            <ul className="review-list">
-              {REVIEW_PAGE.signup.fields.map((field) => (
-                <li key={field}>
-                  <Check className="review-list__mark" width={17} height={17} />
-                  <span>{field}</span>
-                </li>
+              {REVIEW_PAGE.signup.body.map((paragraph) => (
+                <p className="review-prose" key={paragraph}>
+                  {paragraph}
+                </p>
               ))}
-            </ul>
+
+              <div className="review-fields card">
+                <h3 className="review-fields__title">{REVIEW_PAGE.signup.fieldsTitle}</h3>
+                <ul className="review-list">
+                  {REVIEW_PAGE.signup.fields.map((field) => (
+                    <li key={field}>
+                      <Check className="review-list__mark" width={17} height={17} />
+                      <span>{field}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="review-prose">
+                Read the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>{' '}
+                before you sign up.
+              </p>
+            </div>
+
+            <div className="review-split__col">
+              <SectionHead
+                eyebrow="Questions"
+                title={REVIEW_PAGE.faqTitle}
+                lead={REVIEW_PAGE.faqLead}
+              />
+              <Faq items={REVIEW_PAGE.faq} heading={false} />
+            </div>
           </div>
-
-          <p className="review-prose">
-            Read the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>{' '}
-            before you sign up.
-          </p>
-        </div>
-      </section>
-
-      <section className="section section--surface">
-        <div className="wrap wrap--narrow">
-          <SectionHead
-            eyebrow="Questions"
-            title={REVIEW_PAGE.faqTitle}
-            lead={REVIEW_PAGE.faqLead}
-          />
-          <Faq items={REVIEW_PAGE.faq} heading={false} />
         </div>
       </section>
 
