@@ -4150,13 +4150,52 @@ p {
 }
 
 .review-split__col > .section-head {
-  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+
+/* Both split headings use a fixed 36px H2 instead of the page-wide clamp.
+   The supporting scale below is tuned around that size so the columns still
+   read as one system: slightly tighter heading rhythm, 16px prose, and
+   tighter gaps in the fields list and FAQ rows. */
+.review-split .section-head h2 {
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-top: 0.6rem;
 }
 
 /* The first paragraph follows the section head's own margin, so it does not
    need its usual top offset. */
 .review-split__col > .section-head + .review-prose {
   margin-top: 0;
+}
+
+.review-split .review-prose {
+  margin-top: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.review-split .review-fields {
+  margin-top: 1.35rem;
+}
+
+.review-split .review-fields__title {
+  font-size: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.review-split .review-list {
+  gap: 0.65rem;
+}
+
+.review-split .faq__button {
+  padding: 1rem 0;
+  font-size: 0.97rem;
+}
+
+.review-split .faq__panel p {
+  padding-bottom: 1.1rem;
 }
 
 .review-split__col--signup {
