@@ -489,7 +489,7 @@ export const FAQ = [
 export const FINAL_CTA = {
   title: 'Start Reading Before You Decide',
   body: 'Create an account to build a watchlist, run a strategy and see the research for yourself. No card details, no broker connection, no password.',
-  primaryCta: { label: 'Create Your Account', href: '#register' },
+  primaryCta: { label: 'Create Your Account', href: 'https://vectorai360.com/' },
 }
 
 /* The closing band carries the same design on every page; only the words and
@@ -499,6 +499,7 @@ export const PAGE_CTA = {
     title: 'The Only Way To Judge It Is To Read One',
     body: 'Create an account and start reading the research for the markets you choose.',
     label: 'Create Your Account',
+    href: '#register',
   },
   faq: {
     title: 'Still Not Answered?',
@@ -510,6 +511,7 @@ export const PAGE_CTA = {
     title: 'Start Reading Before You Decide',
     body: 'Create an account to build a watchlist and start reading the research.',
     label: 'Create Your Account',
+    href: 'https://vectorai360.com/',
   },
 }
 

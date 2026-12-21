@@ -20,8 +20,13 @@ export default function FinalCta({
   title,
   body,
   label,
-  href = '#register',
+  href = FINAL_CTA.primaryCta.href,
 }) {
+  // External destinations open in a new tab. rel=noopener stops the new tab
+  // reaching back through window.opener, and noreferrer keeps this page's URL
+  // out of the destination's referrer header.
+  const external = /^https?:\/\//i.test(href)
+
   return (
     <section className="final">
       <FinalCtaBackdrop variant={variant} />
@@ -31,7 +36,11 @@ export default function FinalCta({
           <p className="final__body">{body ?? FINAL_CTA.body}</p>
         </Reveal>
         <Reveal delay={80}>
-          <a className="btn btn--light btn--lg" href={href}>
+          <a
+            className="btn btn--light btn--lg"
+            href={href}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
             {label ?? FINAL_CTA.primaryCta.label}
             <ArrowRight className="btn__arrow" width={18} height={18} />
           </a>
