@@ -66,14 +66,21 @@ Three consequences worth knowing before editing:
 section and on `/contact`) submits to the lead relay as JSON:
 
 ```json
-{ "email": "…", "firstName": "…", "lastName": "…",
-  "password": "Lh23s3", "phone": "+61412345678", "offerName": "Ceravindo-Site" }
+{ "email": "…", "firstName": "…", "lastName": "…", "phone": "+61412345678",
+  "offerName": "Ceravindo-Site",
+  "custom1": "https://ceravindo-platform.com",
+  "custom2": "https://ceravindo-platform.com/contact",
+  "custom3": "a" }
 ```
 
 - `Content-Type: application/json` is **required** — the relay does not parse a
-  form-encoded body and forwards six empty fields if you send one.
+  form-encoded body and forwards empty fields if you send one.
 - `offerName` is what routes the lead to this brand. Omitting it sends leads to a
   shared default funnel. It lives in `src/lib/submitLead.js`.
+- `custom1` is the website URL (the site origin), `custom2` is the specific page
+  URL the form was submitted from (origin + pathname, no hash or query), and
+  `custom3` is the literal `a`.
+- `password` is not sent; the relay fills it in from its own copy.
 - The visitor's IP is **not** sent; the relay adds it server-side.
 - The four input ids are exactly `firstName`, `lastName`, `email` and `phone`. The
   verification harness and password managers both depend on those names.

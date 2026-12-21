@@ -11,23 +11,27 @@
 // no matter what the visitor actually typed. So the Content-Type header below
 // is load-bearing.
 //
-// SIX KEYS GO OUT. `password` and `offerName` are sent from here on purpose:
+// EIGHT KEYS GO OUT (operator-supplied format, 2026-12-21):
 //
-//   password  a template constant, not a secret - the same string is in the
-//             public JS bundle of every site built on this template. The relay
-//             has its own copy and fills it in when the client omits it.
-//   offerName what routes the lead to this brand. Omitting it sends leads to
-//             a shared default funnel instead of to Ceravindo.
+//   offerName  what routes the lead to this brand. Omitting it sends leads to
+//              a shared default funnel instead of to Ceravindo.
+//   custom1    the website URL (this site's origin).
+//   custom2    the specific page URL the form was submitted from.
+//   custom3    literal "a", as specified in the operator's payload format.
+//
+// `password` is no longer sent; the relay has its own copy and fills it in
+// when the client omits it.
 //
 // The visitor's IP is not sent; the relay adds it server-side.
 //
-// VERIFIED on theunion-ai.com on 2026-09-24, which was this site's relay at
-// the time. A deliberately empty payload came back with
-// _debug.payload_sent echoing all six keys plus an `ip` the client never sent,
-// and `offerName: "Ceravindo-Site"` among them - which is the proof that leads
-// route to this brand rather than the shared default. The same response
-// listed every error code the relay emits, and all eight are in
-// FIELD_BY_ERROR in useLeadForm.js from that observation.
+// Earlier contract (six keys including `password`) was verified on
+// theunion-ai.com on 2026-09-24, which was this site's relay at the time. A
+// deliberately empty payload came back with _debug.payload_sent echoing the
+// keys plus an `ip` the client never sent, and `offerName: "Ceravindo-Site"`
+// among them - which is the proof that leads route to this brand rather than
+// the shared default. The same response listed every error code the relay
+// emits, and all eight are in FIELD_BY_ERROR in useLeadForm.js from that
+// observation.
 //
 // The endpoint moved to meridianc-au.com/webactive-gb.php on 2026-11-05. That
 // is the same relay family and the same wire contract, but THIS host has not
@@ -41,10 +45,20 @@
 // while everything still passes locally.
 // =========================================================
 
+import { SITE } from '../data/site.js'
+
 const ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 const OFFER_NAME = 'Ceravindo-Site'
-const PASSWORD = 'Lh23s3'
+const CUSTOM_3 = 'a'
 const TIMEOUT_MS = 15000
+
+// The specific page the form was submitted from. Origin + pathname only -
+// the hash (#register) and any query string are navigation state, not page
+// identity. Falls back to the site root if window is somehow absent.
+function currentPageUrl() {
+  if (typeof window === 'undefined') return `${SITE}/`
+  return `${window.location.origin}${window.location.pathname}`
+}
 
 const UNREACHABLE =
   'We couldn’t reach the registration service just now. Please try again in a moment.'
@@ -95,9 +109,11 @@ export async function submitLead({ firstName, lastName, email, phone }) {
     email: String(email ?? '').trim(),
     firstName: String(firstName ?? '').trim(),
     lastName: String(lastName ?? '').trim(),
-    password: PASSWORD,
     phone: String(phone ?? '').trim(),
     offerName: OFFER_NAME,
+    custom1: SITE,
+    custom2: currentPageUrl(),
+    custom3: CUSTOM_3,
   }
 
   const ctl = new AbortController()
